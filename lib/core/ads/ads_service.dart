@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
@@ -10,6 +12,15 @@ class AdsService {
     if (!AdConfig.isSupported) {
       return;
     }
-    await MobileAds.instance.initialize();
+    try {
+      await MobileAds.instance.initialize();
+    } catch (error, stackTrace) {
+      developer.log(
+        'Ads SDK initialization failed: $error',
+        name: 'AdsService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 }

@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 /// Central AdMob configuration.
 ///
 /// Before release, paste the real IDs from the AdMob console
-/// (التطبيقات ← الوحدات الإعلانية) into [_releaseAppId] and
-/// [_releaseBannerAdUnitId], and set the same App ID in
-/// android/app/src/main/AndroidManifest.xml.
+/// (التطبيقات ← الوحدات الإعلانية) into [releaseAppId] and
+/// [releaseBannerAdUnitId], and set the corresponding App IDs in
+/// `android/app/src/main/AndroidManifest.xml` and `ios/Runner/Info.plist`.
 class AdConfig {
   const AdConfig._();
 
@@ -15,6 +15,8 @@ class AdConfig {
   /// for web and desktop.
   static bool get isSupported =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  static bool get _isIOS => !kIsWeb && Platform.isIOS;
 
   /// Real AdMob IDs (from the AdMob console). These are not secrets — they
   /// ship in the app binary.
@@ -26,11 +28,23 @@ class AdConfig {
   static const String testAppId = 'ca-app-pub-3940256099942544~3347511713';
   static const String testBannerAdUnitId =
       'ca-app-pub-3940256099942544/6300978111';
+  static const String iosTestAppId = 'ca-app-pub-3940256099942544~1458002511';
+  static const String iosTestBannerAdUnitId =
+      'ca-app-pub-3940256099942544/2435281174';
 
-  static String get appId => kDebugMode ? testAppId : releaseAppId;
+  static String get appId {
+    if (kDebugMode) {
+      return _isIOS ? iosTestAppId : testAppId;
+    }
+    return releaseAppId;
+  }
 
   /// Never serve production ads in debug builds — that counts as invalid
   /// traffic and can get the AdMob account suspended.
-  static String get bannerAdUnitId =>
-      kDebugMode ? testBannerAdUnitId : releaseBannerAdUnitId;
+  static String get bannerAdUnitId {
+    if (kDebugMode) {
+      return _isIOS ? iosTestBannerAdUnitId : testBannerAdUnitId;
+    }
+    return releaseBannerAdUnitId;
+  }
 }

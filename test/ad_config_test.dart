@@ -21,4 +21,15 @@ void main() {
     expect(manifest, contains('com.google.android.gms.ads.APPLICATION_ID'));
     expect(manifest, contains(AdConfig.releaseAppId));
   });
+
+  test('iOS Info.plist declares a valid GADApplicationIdentifier', () {
+    final String plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(plist, contains('<key>GADApplicationIdentifier</key>'));
+    expect(
+      RegExp(
+        r'<key>GADApplicationIdentifier</key>\s*<string>ca-app-pub-\d+~\d+</string>',
+      ).hasMatch(plist),
+      isTrue,
+    );
+  });
 }
