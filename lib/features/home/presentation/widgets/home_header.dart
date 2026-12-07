@@ -31,7 +31,9 @@ class HomeTopBar extends StatelessWidget {
                   const SizedBox(width: 7),
                   Flexible(
                     child: Text(
-                      AppCopy(context.l10n).cityFullName(AppScope.of(context).city),
+                      AppCopy(
+                        context.l10n,
+                      ).cityFullName(AppScope.of(context).city),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -129,14 +131,14 @@ class HomeGreeting extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        color: AppColors.surface,
         border: Border.all(color: AppColors.border),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: AppColors.darkGreen.withValues(alpha: 0.07),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
@@ -151,15 +153,14 @@ class HomeGreeting extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.pillGray,
+                    color: AppColors.accentGreen,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
                   ),
                   alignment: Alignment.center,
                   child: const Icon(
                     Icons.person_outline_rounded,
                     size: 21,
-                    color: AppColors.primary,
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -211,14 +212,20 @@ class _TimezonePill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: AppColors.pillGray,
+        color: AppColors.accentGreen,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const _GreenDot(),
+          Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+          ),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -230,27 +237,11 @@ class _TimezonePill extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 10.5,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: Colors.white,
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _GreenDot extends StatelessWidget {
-  const _GreenDot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 6,
-      height: 6,
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
-        shape: BoxShape.circle,
       ),
     );
   }

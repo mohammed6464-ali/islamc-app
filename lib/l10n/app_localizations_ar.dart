@@ -9,10 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'تقويم ومواقيت';
+  String get appName => 'تقويمك ومواقيتك';
 
   @override
-  String get homeTagline => 'تقويمك .. مواقيتك .. في مكان واحد';
+  String get homeTagline => 'تقويمك ومواقيتك في مكان واحد';
 
   @override
   String get welcome => 'مرحبًا بك';
@@ -179,11 +179,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareApp => 'مشاركة التطبيق';
 
   @override
+  String get shareFriendsTitle => 'شارك تطبيقك مع أصدقائك';
+
+  @override
+  String get shareFriendsHint => 'أرسل دعوة قصيرة عبر تطبيقك المفضل.';
+
+  @override
+  String get shareTelegram => 'تيليجرام';
+
+  @override
+  String get shareWhatsApp => 'واتساب';
+
+  @override
+  String get shareTwitter => 'تويتر';
+
+  @override
+  String get shareFacebook => 'فيسبوك';
+
+  @override
+  String get contactUs => 'تواصل معنا';
+
+  @override
+  String get contactEmailUnavailable => 'تعذر فتح تطبيق البريد.';
+
+  @override
   String get legalLastUpdated => 'آخر تحديث: أكتوبر 2026';
 
   @override
   String get privacyBody =>
-      'تطبيق «تقويم ومواقيت» رفيق شخصي لمواقيت الصلاة والقبلة والطقس والتقويمين الهجري والميلادي. لا نطلب إنشاء حساب، ولا نشغّل سحابة لبيانات المستخدمين.';
+      'تطبيق تقويمك ومواقيتك رفيق شخصي لمواقيت الصلاة والقبلة والطقس والتقويمين الهجري والميلادي. لا نطلب إنشاء حساب، ولا نشغّل سحابة لبيانات المستخدمين.';
 
   @override
   String get privacyDeviceTitle => 'البيانات على جهازك';
@@ -229,7 +253,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsBody =>
-      'باستخدامك تطبيق «تقويم ومواقيت» فإنك توافق على هذه الشروط. إن لم توافق فيُرجى التوقف عن استخدام التطبيق.';
+      'باستخدامك تطبيق تقويمك ومواقيتك فإنك توافق على هذه الشروط. إن لم توافق فيُرجى التوقف عن استخدام التطبيق.';
 
   @override
   String get termsServiceTitle => 'ما يقدّمه التطبيق';
@@ -1625,7 +1649,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventActionDuas => 'الأدعية والأذكار';
 
   @override
-  String get duasAndAdhkar => 'الأدعية والأذكار';
+  String get duasAndAdhkar => 'أذكار الصباح والمساء';
+
+  @override
+  String get adhkarHomeSubtitle => 'لحظات من الذكر';
+
+  @override
+  String get adhkarProgressTitle => 'أذكارك اليومية';
+
+  @override
+  String adhkarProgressCount(int completed, int total) {
+    return '$completed من $total تكرار';
+  }
+
+  @override
+  String get adhkarTapToCount => 'اضغط للعد';
+
+  @override
+  String get adhkarAllDone => 'اكتمل الذكر';
+
+  @override
+  String get adhkarReset => 'إعادة';
+
+  @override
+  String get adhkarSource => 'المصدر';
 
   @override
   String get currentDay => 'اليوم الحالي';

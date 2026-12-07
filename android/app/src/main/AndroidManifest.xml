@@ -14,7 +14,7 @@
         android:name="android.hardware.sensor.compass"
         android:required="false" />
     <application
-        android:label="تقويم ومواقيت"
+        android:label="تقويمك ومواقيتك"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

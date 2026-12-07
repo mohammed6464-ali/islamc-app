@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/events/presentation/event_details_screen.dart';
 import '../../features/location/presentation/current_location_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
@@ -28,6 +29,7 @@ class AppRoutes {
   static const String currentLocation = '/current-location';
   static const String notifications = '/notifications';
   static const String prayerNotifications = '/prayer-notifications';
+  static const String adhkar = '/adhkar';
   static const String eventDetails = '/event-details';
   static const String privacyPolicy = '/privacy-policy';
   static const String terms = '/terms';
@@ -45,6 +47,7 @@ class AppRoutes {
         settings,
         const PrayerNotificationsScreen(),
       ),
+      adhkar => _build(settings, const AdhkarScreen()),
       eventDetails => _build(
         settings,
         EventDetailsScreen(eventId: settings.arguments! as String),

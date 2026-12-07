@@ -9,11 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'تقويم ومواقيت';
+  String get appName => 'تقويمك ومواقيتك';
 
   @override
-  String get homeTagline =>
-      'Your Calendar. Your Prayer Times. All in One Place.';
+  String get homeTagline => 'Your Calendar and Prayer Times in One Place.';
 
   @override
   String get welcome => 'Welcome';
@@ -181,11 +180,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareApp => 'Share the app';
 
   @override
+  String get shareFriendsTitle => 'Share the app with your friends';
+
+  @override
+  String get shareFriendsHint =>
+      'Send a quick invitation through your favorite app.';
+
+  @override
+  String get shareTelegram => 'Telegram';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareTwitter => 'Twitter';
+
+  @override
+  String get shareFacebook => 'Facebook';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get contactEmailUnavailable => 'Could not open an email app.';
+
+  @override
   String get legalLastUpdated => 'Last updated: October 2026';
 
   @override
   String get privacyBody =>
-      'تقويم ومواقيت is a personal companion for prayer times, Qibla, weather, and the Hijri and Gregorian calendars. We do not create accounts, and we do not run a user-data cloud for this app.';
+      'تقويمك ومواقيتك is a personal companion for prayer times, Qibla, weather, and the Hijri and Gregorian calendars. We do not create accounts, and we do not run a user-data cloud for this app.';
 
   @override
   String get privacyDeviceTitle => 'Data on your device';
@@ -231,7 +255,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsBody =>
-      'By using تقويم ومواقيت you agree to these terms. If you do not agree, please stop using the app.';
+      'By using تقويمك ومواقيتك you agree to these terms. If you do not agree, please stop using the app.';
 
   @override
   String get termsServiceTitle => 'What the app provides';
@@ -1642,7 +1666,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventActionDuas => 'Supplications and remembrance';
 
   @override
-  String get duasAndAdhkar => 'Supplications and remembrance';
+  String get duasAndAdhkar => 'Morning & Evening Adhkar';
+
+  @override
+  String get adhkarHomeSubtitle => 'Take a moment for remembrance';
+
+  @override
+  String get adhkarProgressTitle => 'Your daily remembrance';
+
+  @override
+  String adhkarProgressCount(int completed, int total) {
+    return '$completed of $total repetitions';
+  }
+
+  @override
+  String get adhkarTapToCount => 'Tap to count';
+
+  @override
+  String get adhkarAllDone => 'All completed';
+
+  @override
+  String get adhkarReset => 'Reset';
+
+  @override
+  String get adhkarSource => 'Source';
 
   @override
   String get currentDay => 'Current day';

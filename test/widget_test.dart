@@ -76,20 +76,20 @@ void main() {
     _useScreenSize(tester, const Size(390, 844));
     await _pumpApp(tester);
 
-    expect(find.text('تقويم ومواقيت'), findsOneWidget);
+    expect(find.text('تقويمك ومواقيتك'), findsOneWidget);
     expect(find.text('معك في كل وقت'), findsOneWidget);
 
     await _runSplash(tester);
 
     // Reached automatically, and the splash route is gone for good.
-    expect(find.text('تقويم ومواقيت'), findsNothing);
+    expect(find.text('تقويمك ومواقيتك'), findsNothing);
     expect(find.text('حدد موقعك'), findsOneWidget);
 
     await tester.tap(find.text('السماح بتحديد الموقع'));
     await tester.pumpAndSettle();
 
     expect(find.text('حدد موقعك'), findsNothing);
-    expect(find.text('تقويمك .. مواقيتك .. في مكان واحد'), findsOneWidget);
+    expect(find.text('تقويمك ومواقيتك'), findsOneWidget);
     expect(find.text('صلاة الظهر'), findsOneWidget);
     expect(find.text('مواقيت صلاة اليوم'), findsOneWidget);
 
@@ -119,7 +119,7 @@ void main() {
 
     await tester.tap(find.text('الرئيسية').last);
     await tester.pumpAndSettle();
-    expect(find.text('تقويمك .. مواقيتك .. في مكان واحد'), findsOneWidget);
+    expect(find.text('تقويمك ومواقيتك'), findsOneWidget);
   });
 
   testWidgets('home opens the prayer times screen and its alert settings', (

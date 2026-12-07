@@ -101,13 +101,13 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'تقويم ومواقيت'**
+  /// **'تقويمك ومواقيتك'**
   String get appName;
 
   /// No description provided for @homeTagline.
   ///
   /// In en, this message translates to:
-  /// **'Your Calendar. Your Prayer Times. All in One Place.'**
+  /// **'Your Calendar and Prayer Times in One Place.'**
   String get homeTagline;
 
   /// No description provided for @welcome.
@@ -428,6 +428,54 @@ abstract class AppLocalizations {
   /// **'Share the app'**
   String get shareApp;
 
+  /// No description provided for @shareFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the app with your friends'**
+  String get shareFriendsTitle;
+
+  /// No description provided for @shareFriendsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a quick invitation through your favorite app.'**
+  String get shareFriendsHint;
+
+  /// No description provided for @shareTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get shareTelegram;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsApp;
+
+  /// No description provided for @shareTwitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Twitter'**
+  String get shareTwitter;
+
+  /// No description provided for @shareFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook'**
+  String get shareFacebook;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @contactEmailUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open an email app.'**
+  String get contactEmailUnavailable;
+
   /// No description provided for @legalLastUpdated.
   ///
   /// In en, this message translates to:
@@ -437,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'تقويم ومواقيت is a personal companion for prayer times, Qibla, weather, and the Hijri and Gregorian calendars. We do not create accounts, and we do not run a user-data cloud for this app.'**
+  /// **'تقويمك ومواقيتك is a personal companion for prayer times, Qibla, weather, and the Hijri and Gregorian calendars. We do not create accounts, and we do not run a user-data cloud for this app.'**
   String get privacyBody;
 
   /// No description provided for @privacyDeviceTitle.
@@ -515,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsBody.
   ///
   /// In en, this message translates to:
-  /// **'By using تقويم ومواقيت you agree to these terms. If you do not agree, please stop using the app.'**
+  /// **'By using تقويمك ومواقيتك you agree to these terms. If you do not agree, please stop using the app.'**
   String get termsBody;
 
   /// No description provided for @termsServiceTitle.
@@ -3011,8 +3059,50 @@ abstract class AppLocalizations {
   /// No description provided for @duasAndAdhkar.
   ///
   /// In en, this message translates to:
-  /// **'Supplications and remembrance'**
+  /// **'Morning & Evening Adhkar'**
   String get duasAndAdhkar;
+
+  /// No description provided for @adhkarHomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment for remembrance'**
+  String get adhkarHomeSubtitle;
+
+  /// No description provided for @adhkarProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily remembrance'**
+  String get adhkarProgressTitle;
+
+  /// No description provided for @adhkarProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} repetitions'**
+  String adhkarProgressCount(int completed, int total);
+
+  /// No description provided for @adhkarTapToCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count'**
+  String get adhkarTapToCount;
+
+  /// No description provided for @adhkarAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All completed'**
+  String get adhkarAllDone;
+
+  /// No description provided for @adhkarReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get adhkarReset;
+
+  /// No description provided for @adhkarSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get adhkarSource;
 
   /// No description provided for @currentDay.
   ///

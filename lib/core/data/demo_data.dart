@@ -22,7 +22,7 @@ class DemoData {
 
   // ------------------------------------------------------------------ home
   static const String greetingSmall = 'مرحبًا بك';
-  static const String greeting = 'تقويمك .. مواقيتك .. في مكان واحد';
+  static const String greeting = 'تقويمك ومواقيتك';
   static const String prayerTimesHeader = 'مواقيت صلاة اليوم';
 
   static const String calendarName = 'تقويم أم القرى';
@@ -573,8 +573,8 @@ class DemoData {
     _ => 'قبل $minutes دقائق',
   };
 
-  static const String appVersion = 'تقويم ومواقيت — الإصدار 1.0.0';
-  static const String appTagline = 'تقويمك .. مواقيتك .. في مكان واحد';
+  static const String appVersion = 'تقويمك ومواقيتك — الإصدار 1.0.0';
+  static const String appTagline = 'تقويمك ومواقيتك';
 
   // ------------------------------------------------------------ utilities
   static String hijriLabel(DateTime date) =>

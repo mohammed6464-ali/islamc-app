@@ -36,7 +36,7 @@ void main() {
 
   test('home tagline source of truth', () {
     expect(DemoData.greeting, AppLegal.tagline);
-    expect(DemoData.greeting, 'تقويمك .. مواقيتك .. في مكان واحد');
+    expect(DemoData.greeting, 'تقويمك ومواقيتك');
   });
 
   test('temperature unit, calendar and mosque persist', () async {

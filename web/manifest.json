@@ -1,11 +1,11 @@
 {
-    "name": "islmac_app",
-    "short_name": "islmac_app",
+    "name": "تقويمك ومواقيتك",
+    "short_name": "تقويمك ومواقيتك",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0C3D2E",
+    "theme_color": "#114234",
+    "description": "Prayer times, Qibla, weather, and Hijri and Gregorian calendars.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

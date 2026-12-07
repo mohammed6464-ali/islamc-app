@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/app_info.dart';
 import '../../../core/l10n/app_copy.dart';
@@ -267,16 +268,22 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () =>
                         Navigator.of(context).pushNamed(AppRoutes.terms),
                   ),
+                ],
+              ),
+              const SizedBox(height: 22),
+              const _ShareFriendsCard(),
+              const SizedBox(height: 22),
+              _GroupLabel(
+                label: l10n.contactUs,
+                icon: Icons.mail_outline_rounded,
+              ),
+              const SizedBox(height: 11),
+              SettingsGroup(
+                children: <Widget>[
                   SettingsTile(
-                    icon: Icons.share_outlined,
-                    title: l10n.shareApp,
-                    onTap: () {
-                      SharePlus.instance.share(
-                        ShareParams(
-                          text: '${AppLegal.appName}\n${context.l10n.homeTagline}',
-                        ),
-                      );
-                    },
+                    icon: Icons.email_outlined,
+                    title: AppLegal.supportEmail,
+                    onTap: () => _openSupportEmail(context),
                   ),
                 ],
               ),
@@ -381,6 +388,191 @@ class _SettingsIntro extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+enum _ShareChannel { telegram, whatsapp, twitter, facebook }
+
+class _ShareFriendsCard extends StatelessWidget {
+  const _ShareFriendsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final List<({String label, Color color, _ShareChannel channel})> channels =
+        <({String label, Color color, _ShareChannel channel})>[
+          (
+            label: context.l10n.shareTelegram,
+            color: const Color(0xFF299ED8),
+            channel: _ShareChannel.telegram,
+          ),
+          (
+            label: context.l10n.shareWhatsApp,
+            color: const Color(0xFF087E64),
+            channel: _ShareChannel.whatsapp,
+          ),
+          (
+            label: context.l10n.shareTwitter,
+            color: const Color(0xFF45A9E8),
+            channel: _ShareChannel.twitter,
+          ),
+          (
+            label: context.l10n.shareFacebook,
+            color: const Color(0xFF3B5998),
+            channel: _ShareChannel.facebook,
+          ),
+        ];
+    final Iterable<({String label, Color color, _ShareChannel channel})>
+    orderedChannels = Directionality.of(context) == TextDirection.rtl
+        ? channels.reversed
+        : channels;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: AppColors.textPrimary.withValues(alpha: 0.025),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Column(
+        children: <Widget>[
+          Text(
+            context.l10n.shareFriendsTitle,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            context.l10n.shareFriendsHint,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 11,
+            ),
+          ),
+          const SizedBox(height: 15),
+          Row(
+            children: <Widget>[
+              for (final ({String label, Color color, _ShareChannel channel})
+                  item
+                  in orderedChannels)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Semantics(
+                      button: true,
+                      label: item.label,
+                      child: Material(
+                        color: item.color,
+                        borderRadius: BorderRadius.circular(9),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(9),
+                          onTap: () => _shareTo(context, item.channel),
+                          child: SizedBox(
+                            height: 42,
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 5,
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    item.label,
+                                    maxLines: 1,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Future<void> _shareTo(BuildContext context, _ShareChannel channel) async {
+  final String message = '${AppLegal.appName}\n${context.l10n.homeTagline}';
+  final Uri appLink = Uri.parse(
+    AppLegal.storeListingUrl ?? AppLegal.privacyPolicyUrl,
+  );
+  final Uri target = switch (channel) {
+    _ShareChannel.telegram => Uri.https('t.me', '/share/url', <String, String>{
+      'url': appLink.toString(),
+      'text': message,
+    }),
+    _ShareChannel.whatsapp => Uri.https('wa.me', '/', <String, String>{
+      'text': '$message\n$appLink',
+    }),
+    _ShareChannel.twitter => Uri.https(
+      'twitter.com',
+      '/intent/tweet',
+      <String, String>{'text': message, 'url': appLink.toString()},
+    ),
+    _ShareChannel.facebook => Uri.https(
+      'www.facebook.com',
+      '/sharer/sharer.php',
+      <String, String>{'u': appLink.toString(), 'quote': message},
+    ),
+  };
+
+  try {
+    if (await launchUrl(target, mode: LaunchMode.externalApplication)) {
+      return;
+    }
+  } catch (_) {
+    // Fall back to the operating system share sheet when the service is
+    // unavailable on this device.
+  }
+
+  if (!context.mounted) return;
+  final RenderObject? renderObject = context.findRenderObject();
+  final Rect? shareOrigin = renderObject is RenderBox && renderObject.hasSize
+      ? renderObject.localToGlobal(Offset.zero) & renderObject.size
+      : null;
+  await SharePlus.instance.share(
+    ShareParams(
+      title: context.l10n.shareFriendsTitle,
+      text: message,
+      uri: appLink,
+      sharePositionOrigin: shareOrigin,
+    ),
+  );
+}
+
+Future<void> _openSupportEmail(BuildContext context) async {
+  try {
+    if (await launchUrl(Uri(scheme: 'mailto', path: AppLegal.supportEmail))) {
+      return;
+    }
+  } catch (_) {
+    // A mail app may not be configured on this device.
+  }
+
+  if (context.mounted) {
+    showAppMessage(context, context.l10n.contactEmailUnavailable);
   }
 }
 

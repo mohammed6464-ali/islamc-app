@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "islmac_app" "\0"
+            VALUE "FileDescription", "تقويمك ومواقيتك" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "islmac_app" "\0"
+            VALUE "InternalName", "TaqweemukMawaqeetuk" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "islmac_app.exe" "\0"
-            VALUE "ProductName", "islmac_app" "\0"
+            VALUE "OriginalFilename", "TaqweemukMawaqeetuk.exe" "\0"
+            VALUE "ProductName", "تقويمك ومواقيتك" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

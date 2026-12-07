@@ -39,30 +39,33 @@ void main() {
     expect(buildState().languageCode, 'ar');
   });
 
-  test('language preference persists independently of temperature unit', () async {
-    final MemorySettingsStore store = MemorySettingsStore();
-    final AppState first = buildState(store: store);
-    first.setLanguage('en');
-    first.setUseFahrenheit(false);
-    first.setCalculationMethodEnum(PrayerCalcMethod.ummAlQura);
-    await first.flushPersistence();
+  test(
+    'language preference persists independently of temperature unit',
+    () async {
+      final MemorySettingsStore store = MemorySettingsStore();
+      final AppState first = buildState(store: store);
+      first.setLanguage('en');
+      first.setUseFahrenheit(false);
+      first.setCalculationMethodEnum(PrayerCalcMethod.ummAlQura);
+      await first.flushPersistence();
 
-    final AppState restored = buildState(store: store);
-    await restored.hydrate();
-    expect(restored.languageCode, 'en');
-    expect(restored.useFahrenheit, isFalse);
-    expect(restored.calculationMethodEnum, PrayerCalcMethod.ummAlQura);
-    expect(restored.formatTemperature(10), '10°');
-  });
+      final AppState restored = buildState(store: store);
+      await restored.hydrate();
+      expect(restored.languageCode, 'en');
+      expect(restored.useFahrenheit, isFalse);
+      expect(restored.calculationMethodEnum, PrayerCalcMethod.ummAlQura);
+      expect(restored.formatTemperature(10), '10°');
+    },
+  );
 
   test('home taglines are exact in both languages', () {
     expect(
       AppLanguage.l10nOf('ar').homeTagline,
-      'تقويمك .. مواقيتك .. في مكان واحد',
+      'تقويمك ومواقيتك في مكان واحد',
     );
     expect(
       AppLanguage.l10nOf('en').homeTagline,
-      'Your Calendar. Your Prayer Times. All in One Place.',
+      'Your Calendar and Prayer Times in One Place.',
     );
   });
 
@@ -87,7 +90,10 @@ void main() {
     expect(en.weatherCondition(3, isDay: true), 'Cloudy');
     expect(en.weatherCondition(61, isDay: true), 'Rainy');
     expect(en.weatherCondition(45, isDay: true), 'Fog');
-    expect(en.weatherCondition(0, isDay: true), isNot(ar.weatherCondition(0, isDay: true)));
+    expect(
+      en.weatherCondition(0, isDay: true),
+      isNot(ar.weatherCondition(0, isDay: true)),
+    );
   });
 
   test('Hijri and Gregorian month names are bilingual', () {
@@ -109,43 +115,46 @@ void main() {
     expect(event.titleFor('en'), event.titleEn);
     expect(event.date, DateTime(2026, 9, 23));
     expect(event.officialHoliday, isTrue);
-    expect(repo.byId('founding-day', DateTime(2026, 1, 1))!.titleEn, 'Founding Day');
+    expect(
+      repo.byId('founding-day', DateTime(2026, 1, 1))!.titleEn,
+      'Founding Day',
+    );
     expect(repo.byId('eid-fitr', DateTime(2026, 1, 1))!.titleEn, 'Eid al-Fitr');
   });
 
-  test('language switch rebuilds pending notifications without duplicates', () async {
-    final FakeNotificationGateway gateway = FakeNotificationGateway();
-    final AppState state = buildState(notifications: gateway);
-    await state.resyncNotifications();
-    final int firstCount = gateway.scheduled.length;
-    expect(firstCount, greaterThan(0));
-    expect(
-      gateway.scheduled.values.any(
-        (ScheduledNotification n) => n.title.contains('حان وقت صلاة'),
-      ),
-      isTrue,
-    );
+  test(
+    'language switch rebuilds pending notifications without duplicates',
+    () async {
+      final FakeNotificationGateway gateway = FakeNotificationGateway();
+      final AppState state = buildState(notifications: gateway);
+      await state.resyncNotifications();
+      final int firstCount = gateway.scheduled.length;
+      expect(firstCount, greaterThan(0));
+      expect(
+        gateway.scheduled.values.any(
+          (ScheduledNotification n) => n.title.contains('حان وقت صلاة'),
+        ),
+        isTrue,
+      );
 
-    state.setLanguage('en');
-    await Future<void>.delayed(const Duration(milliseconds: 60));
-    expect(gateway.scheduled.length, firstCount);
-    expect(
-      gateway.scheduled.values.any(
-        (ScheduledNotification n) => n.title.contains("It's time for"),
-      ),
-      isTrue,
-    );
-    expect(
-      gateway.scheduled.values.any(
-        (ScheduledNotification n) => n.title.contains('حان وقت صلاة'),
-      ),
-      isFalse,
-    );
-    expect(
-      gateway.scheduled.keys.toSet().length,
-      gateway.scheduled.length,
-    );
-  });
+      state.setLanguage('en');
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(gateway.scheduled.length, firstCount);
+      expect(
+        gateway.scheduled.values.any(
+          (ScheduledNotification n) => n.title.contains("It's time for"),
+        ),
+        isTrue,
+      );
+      expect(
+        gateway.scheduled.values.any(
+          (ScheduledNotification n) => n.title.contains('حان وقت صلاة'),
+        ),
+        isFalse,
+      );
+      expect(gateway.scheduled.keys.toSet().length, gateway.scheduled.length);
+    },
+  );
 
   test('planner English copy keeps unique ids', () {
     final times = const PrayerTimesService().calculate(
@@ -174,56 +183,62 @@ void main() {
             languageCode: 'en',
           ),
         );
-    expect(planned.map((ScheduledNotification n) => n.id).toSet().length, planned.length);
     expect(
-      planned.any((ScheduledNotification n) => n.title.contains("It's time for")),
+      planned.map((ScheduledNotification n) => n.id).toSet().length,
+      planned.length,
+    );
+    expect(
+      planned.any(
+        (ScheduledNotification n) => n.title.contains("It's time for"),
+      ),
       isTrue,
     );
   });
 
-  testWidgets('switching language immediately updates the home tagline and direction', (
-    WidgetTester tester,
-  ) async {
-    tester.view.devicePixelRatio = 3;
-    tester.view.physicalSize = const Size(390, 844) * 3;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'switching language immediately updates the home tagline and direction',
+    (WidgetTester tester) async {
+      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize = const Size(390, 844) * 3;
+      addTearDown(tester.view.reset);
 
-    final AppState state = buildState();
-    await tester.pumpWidget(MawaqeetnaApp(state: state));
-    await tester.pump(const Duration(milliseconds: 16));
-    await tester.pump(const Duration(milliseconds: 2900));
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('السماح بتحديد الموقع'));
-    await tester.pumpAndSettle();
+      final AppState state = buildState();
+      await tester.pumpWidget(MawaqeetnaApp(state: state));
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.pump(const Duration(milliseconds: 2900));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('السماح بتحديد الموقع'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('تقويمك .. مواقيتك .. في مكان واحد'), findsOneWidget);
-    expect(
-      Directionality.of(tester.element(find.text('تقويمك .. مواقيتك .. في مكان واحد'))),
-      TextDirection.rtl,
-    );
+      expect(find.text('تقويمك ومواقيتك'), findsOneWidget);
+      expect(
+        Directionality.of(tester.element(find.text('تقويمك ومواقيتك'))),
+        TextDirection.rtl,
+      );
 
-    state.setLanguage('en');
-    await tester.pumpAndSettle();
+      state.setLanguage('en');
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text('Your Calendar. Your Prayer Times. All in One Place.'),
-      findsWidgets,
-    );
-    expect(find.text('Fajr'), findsWidgets);
-    expect(
-      Directionality.of(
-        tester.element(
-          find.text('Your Calendar. Your Prayer Times. All in One Place.').first,
+      expect(
+        find.text('Your Calendar and Prayer Times in One Place.'),
+        findsWidgets,
+      );
+      expect(find.text('Fajr'), findsWidgets);
+      expect(
+        Directionality.of(
+          tester.element(
+            find.text('Your Calendar and Prayer Times in One Place.').first,
+          ),
         ),
-      ),
-      TextDirection.ltr,
-    );
+        TextDirection.ltr,
+      );
 
-    state.setLanguage('ar');
-    await tester.pumpAndSettle();
-    expect(find.text('تقويمك .. مواقيتك .. في مكان واحد'), findsOneWidget);
-  });
+      state.setLanguage('ar');
+      await tester.pumpAndSettle();
+      expect(find.text('تقويمك ومواقيتك'), findsOneWidget);
+    },
+  );
 
   testWidgets('English home still uses the light brand theme', (
     WidgetTester tester,
@@ -244,7 +259,7 @@ void main() {
 
     expect(AppColors.primary, const Color(0xFF114234));
     expect(
-      find.text('Your Calendar. Your Prayer Times. All in One Place.'),
+      find.text('Your Calendar and Prayer Times in One Place.'),
       findsOneWidget,
     );
   });

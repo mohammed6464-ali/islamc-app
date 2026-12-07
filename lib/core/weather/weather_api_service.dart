@@ -51,7 +51,8 @@ class WeatherApiService {
     return _client.get(
       uri,
       headers: const <String, String>{
-        'User-Agent': 'TaqweemWaMawaqeet/1.0 (islmac_app; non-commercial)',
+        'User-Agent':
+            'TaqweemukMawaqeetuk/1.0 (com.mawaqeetna.app; non-commercial)',
         'Accept': 'application/json',
       },
     );

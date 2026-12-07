@@ -5,6 +5,7 @@ import '../../../core/l10n/app_language.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/state/app_scope.dart';
 import '../../../core/theme/app_colors.dart';
+import 'widgets/adhkar_home_card.dart';
 import 'widgets/date_weather_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/info_cards.dart';
@@ -37,6 +38,8 @@ class HomeScreen extends StatelessWidget {
               NextPrayerCard(),
               SizedBox(height: 19),
               QuickActionsRow(),
+              SizedBox(height: 14),
+              AdhkarHomeCard(),
               SizedBox(height: 26),
               _SectionHeader(),
               SizedBox(height: 14),
