@@ -42,6 +42,8 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>نستخدم موقعك أثناء استخدام التطبيق لحساب مواقيت الصلاة حسب مدينتك.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>نستخدم الميكروفون فقط عند اختيار ميزة تتطلب إدخالًا صوتيًا، ولا نسجّل صوتك في الخلفية.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>نضيف المناسبة إلى تقويم هاتفك عند طلبك ذلك.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
